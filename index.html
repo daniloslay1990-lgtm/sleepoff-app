@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SLEEPOFF — Descanso Adaptativo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">☾</div>
+        <div>
+          <h1>SLEEPOFF</h1>
+          <span>Descanso Adaptativo</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-view="alarma">Turno y Alarma Inversa</button>
+        <button class="nav-btn" data-view="cierre">Cierre por Voz</button>
+        <button class="nav-btn" data-view="panel">Panel Semanal</button>
+        <button class="nav-btn" data-view="ajustes">Ajustes de Descanso</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <!-- Vista 1: Turno y Alarma Inversa -->
+      <section id="view-alarma" class="view active">
+        <p class="eyebrow">MAÑANA</p>
+        <h2>Turno y Alarma Inversa</h2>
+        <p class="subtitle">Calcula hacia atrás tu aviso previo y la hora límite para desconectar.</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <label>Hora de entrada de mañana</label>
+            <div class="stepper">
+              <button id="btn-minus" type="button">−</button>
+              <strong id="entrada-display">07:00</strong>
+              <button id="btn-plus" type="button">+</button>
+            </div>
+
+            <label>Meta mínima de sueño (horas)</label>
+            <input id="meta-sueno" type="range" min="5" max="9" step="0.5" value="7" />
+            <span id="meta-display">7 h</span>
+
+            <label>Tiempo para alistarte y llegar (minutos)</label>
+            <select id="traslado">
+              <option value="30">30 min</option>
+              <option value="45">45 min</option>
+              <option value="60" selected>60 min</option>
+              <option value="90">90 min</option>
+            </select>
+          </div>
+
+          <div class="card highlight">
+            <p class="eyebrow">TU ALARMA INVERSA</p>
+            <div id="hora-limite" class="big-time">23:00</div>
+            <p id="aviso-texto">Te avisaremos a las <strong>22:15</strong> (45 min antes).</p>
+            <ul class="summary-list">
+              <li><span>Despertar</span><strong id="hora-despertar">06:00</strong></li>
+              <li><span>Entrada</span><strong id="hora-entrada-res">07:00</strong></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vista 2: Cierre por Voz -->
+      <section id="view-cierre" class="view">
+        <p class="eyebrow">ANTES DE DORMIR</p>
+        <h2>Cierre por Voz</h2>
+        <p class="subtitle">30 segundos para vaciar la cabeza. Máximo 3 prioridades para mañana.</p>
+
+        <div class="grid-2">
+          <div class="card center">
+            <button id="btn-grabar" class="mic-btn" type="button">🎙</button>
+            <div id="timer" class="timer">0:30</div>
+            <p id="estado-grabacion">Toca el micrófono para simular el cierre.</p>
+
+            <textarea id="nota-cierre" rows="4" placeholder="Escribe o resume aquí lo que cerraste hoy..."></textarea>
+            <button id="btn-guardar-nota" type="button">Guardar nota</button>
+            <small id="nota-guardada-msg"></small>
+          </div>
+
+          <div class="card">
+            <div class="row-between">
+              <h3>Prioridades para mañana</h3>
+              <span id="contador-prio">0 / 3</span>
+            </div>
+            <ul id="lista-prio" class="prio-list"></ul>
+            <div class="add-row">
+              <input id="input-prio" type="text" placeholder="Añadir prioridad..." maxlength="45" />
+              <button id="btn-add-prio" type="button">+ Añadir</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vista 3: Panel Semanal -->
+      <section id="view-panel" class="view">
+        <p class="eyebrow">ÚLTIMOS 7 DÍAS</p>
+        <h2>Panel Semanal</h2>
+        <p class="subtitle">Resumen de horas dormidas frente a tu objetivo de 7 h (datos de ejemplo).</p>
+
+        <div class="kpis">
+          <div class="card"><strong>6,4 h</strong><span>Promedio por noche</span></div>
+          <div class="card"><strong>3 de 7</strong><span>Noches en objetivo</span></div>
+          <div class="card"><strong>6 h</strong><span>Sueño pendiente</span></div>
+        </div>
+
+        <div class="card">
+          <div id="bars" class="bars"></div>
+        </div>
+      </section>
+
+      <!-- Vista 4: Ajustes de Descanso -->
+      <section id="view-ajustes" class="view">
+        <p class="eyebrow">PREFERENCIAS</p>
+        <h2>Ajustes de Descanso</h2>
+        <p class="subtitle">Configura el silencio nocturno y las pausas frente a pantalla.</p>
+
+        <div class="card toggle-row">
+          <div>
+            <h3>Modo nocturno</h3>
+            <p>Silencia alertas no urgentes según tu turno.</p>
+          </div>
+          <input id="chk-nocturno" type="checkbox" checked />
+        </div>
+
+        <div class="card">
+          <div class="toggle-row">
+            <div>
+              <h3>Recordatorio de pausa visual</h3>
+              <p>Aviso suave para mirar a lo lejos 20 segundos.</p>
+            </div>
+            <input id="chk-pausa" type="checkbox" checked />
+          </div>
+          <div class="chips" id="chips-pausa">
+            <button type="button" class="chip active" data-min="20">20 min</button>
+            <button type="button" class="chip" data-min="30">30 min</button>
+            <button type="button" class="chip" data-min="45">45 min</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
