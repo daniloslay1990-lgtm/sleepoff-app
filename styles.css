@@ -25,9 +25,12 @@ body {
   padding: 24px 16px;
 }
 .brand { display: flex; gap: 12px; align-items: center; margin-bottom: 28px; }
-.logo {
-  width: 40px; height: 40px; border-radius: 10px;
-  display: grid; place-items: center; background: var(--panel-2); color: var(--accent);
+.logo-img {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
 }
 .brand h1 { font-size: 16px; margin: 0; letter-spacing: 1px; }
 .brand span { font-size: 12px; color: var(--muted); }
